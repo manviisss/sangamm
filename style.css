@@ -1,0 +1,124 @@
+:root {
+  --bg-deep: #072219;
+  --bg-card: #0F3D2E;
+  --bg-card-elevated: #144D3A;
+  --coral-primary: #FF6B5B;
+  --coral-deep: #E05340;
+  --coral-soft: #FF8E81;
+  --gold-accent: #FCD34D;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #072219;
+  color: #FAFBF9;
+  overflow-x: hidden;
+}
+
+.font-festive {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Twinkling Christmas String Lights */
+.christmas-lights {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(4, 20, 15, 0.95) 0%, rgba(7, 34, 25, 0) 100%);
+}
+
+.light-bulb {
+  position: relative;
+  width: 10px;
+  height: 15px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  margin-top: 4px;
+  animation: twinkle 1.8s infinite ease-in-out alternate;
+}
+
+.light-bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 2.5px;
+  width: 5px;
+  height: 4px;
+  background: #1e293b;
+  border-radius: 2px;
+}
+
+.light-coral {
+  background: #FF6B5B;
+  box-shadow: 0 2px 12px #FF6B5B, 0 0 20px rgba(255, 107, 91, 0.7);
+  animation-delay: 0s;
+}
+
+.light-gold {
+  background: #FCD34D;
+  box-shadow: 0 2px 12px #FCD34D, 0 0 20px rgba(252, 211, 77, 0.7);
+  animation-delay: 0.45s;
+}
+
+.light-mint {
+  background: #34D399;
+  box-shadow: 0 2px 12px #34D399, 0 0 20px rgba(52, 211, 153, 0.7);
+  animation-delay: 0.9s;
+}
+
+.light-white {
+  background: #FFF7ED;
+  box-shadow: 0 2px 12px #FFF7ED, 0 0 20px rgba(255, 247, 237, 0.7);
+  animation-delay: 1.35s;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.45; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Floating Christmas Ornament / Gift Animation */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes swayOrnament {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.animate-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-sway {
+  transform-origin: top center;
+  animation: swayOrnament 3.5s ease-in-out infinite;
+}
+
+/* Scroll Reveal Utility */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle festive diagonal ribbon pattern */
+.festive-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 107, 91, 0.12),
+    rgba(255, 107, 91, 0.12) 10px,
+    rgba(252, 211, 77, 0.08) 10px,
+    rgba(252, 211, 77, 0.08) 20px
+  );
+}

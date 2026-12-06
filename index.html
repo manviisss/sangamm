@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sangam Stationery &amp; Gift Store | Prop. Nitin Gupta — Bareilly</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#072219] text-[#FAFBF9] antialiased selection:bg-[#FF6B5B] selection:text-white">
+
+  <!-- Full-Screen Falling Snowfall Canvas -->
+  <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+
+  <!-- Sticky Header with Twinkling Christmas Lights -->
+  <header class="sticky top-0 z-40 bg-[#061D15]/95 backdrop-blur-md border-b border-[#1A5843] shadow-lg shadow-black/25">
+    <!-- Top Christmas Lights String -->
+    <div id="christmas-lights-bar" class="christmas-lights" aria-hidden="true"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <!-- Decorative SVG Holly / Gift Emblem -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF6B5B] to-[#D94B38] flex items-center justify-center shadow-md shadow-[#FF6B5B]/25 shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="8" width="18" height="4" rx="1" />
+            <path d="M12 8v13" />
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-sm sm:text-lg font-extrabold tracking-tight text-white">
+            Sangam Stationery &amp; Gift Store
+          </span>
+          <span class="text-xs font-semibold text-[#FF8577]">Prop. Nitin Gupta • Bareilly</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-emerald-100/90">
+        <a href="#home" class="hover:text-[#FF6B5B] transition-colors">Home</a>
+        <a href="#christmas-deals" class="text-[#FF8577] hover:text-[#FF6B5B] font-semibold transition-colors flex items-center gap-1">
+          <span>🎄 Christmas Sale</span>
+        </a>
+        <a href="#about" class="hover:text-[#FF6B5B] transition-colors">About Us</a>
+        <a href="#products" class="hover:text-[#FF6B5B] transition-colors">Products</a>
+        <a href="#gallery" class="hover:text-[#FF6B5B] transition-colors">Gallery</a>
+        <a href="#contact" class="hover:text-[#FF6B5B] transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Interactive Snowfall Toggle -->
+        <button id="snow-toggle-btn" type="button" title="Toggle Christmas Snowfall" class="inline-flex items-center gap-1.5 bg-[#0F3D2E] hover:bg-[#16523F] border border-[#236B53] text-emerald-100 text-xs font-semibold px-3 py-2 rounded-xl transition-colors">
+          <span id="snow-icon">❄️</span>
+          <span class="hidden sm:inline" id="snow-label">Snow On</span>
+        </button>
+
+        <a href="tel:+918410233432" class="hidden sm:inline-flex items-center gap-1.5 bg-[#FF6B5B] hover:bg-[#E05340] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all shadow-md shadow-[#FF6B5B]/25">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          <span>8410233432</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-xl text-emerald-100 hover:bg-[#0F3D2E] border border-transparent hover:border-[#236B53]">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#1A5843] bg-[#08291E] px-4 py-3.5 space-y-2 text-sm font-medium">
+      <a href="#home" class="block py-1.5 text-emerald-100 hover:text-[#FF6B5B] mobile-nav-link">Home</a>
+      <a href="#christmas-deals" class="block py-1.5 text-[#FF8577] font-semibold hover:text-[#FF6B5B] mobile-nav-link">🎄 Christmas Discounts (Up to 20% OFF)</a>
+      <a href="#about" class="block py-1.5 text-emerald-100 hover:text-[#FF6B5B] mobile-nav-link">About Us</a>
+      <a href="#products" class="block py-1.5 text-emerald-100 hover:text-[#FF6B5B] mobile-nav-link">Products &amp; Categories</a>
+      <a href="#gallery" class="block py-1.5 text-emerald-100 hover:text-[#FF6B5B] mobile-nav-link">Store Gallery</a>
+      <a href="#contact" class="block py-1.5 text-emerald-100 hover:text-[#FF6B5B] mobile-nav-link">Contact &amp; Location</a>
+      <a href="tel:+918410233432" class="inline-flex items-center gap-1.5 text-[#FF6B5B] font-bold py-1.5">
+        <i data-lucide="phone" class="w-4 h-4"></i> Call +91 8410233432
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+    <!-- Decorative Radial Glows -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-[#FF6B5B]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Floating Decorative Christmas Ornament SVG (Desktop) -->
+    <div class="hidden xl:block absolute top-6 right-12 animate-sway pointer-events-none opacity-85" aria-hidden="true">
+      <svg width="64" height="96" viewBox="0 0 64 96" fill="none">
+        <line x1="32" y1="0" x2="32" y2="28" stroke="#FCD34D" stroke-width="2" />
+        <rect x="25" y="25" width="14" height="7" rx="2" fill="#FCD34D" />
+        <circle cx="32" cy="58" r="26" fill="#FF6B5B" />
+        <path d="M10 54 Q32 68 54 54" stroke="#FCD34D" stroke-width="2.5" fill="none" />
+        <path d="M12 64 Q32 76 52 64" stroke="#FAFBF9" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
+      </svg>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex items-center gap-2 bg-[#0F3D2E] border border-[#256D55] text-emerald-100 text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+            <span>संगम स्टेशनरी व गिफ्ट स्टोर</span>
+            <span class="text-[#FF6B5B]">•</span>
+            <span>Prop. Nitin Gupta</span>
+          </div>
+          <a href="#christmas-deals" class="inline-flex items-center gap-1.5 bg-[#FF6B5B]/20 border border-[#FF6B5B] text-[#FF8E81] text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-[#FF6B5B] hover:text-white transition-colors">
+            <span>🎅 Christmas Sale: Up to 20% OFF</span>
+          </a>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          Your Neighborhood Hub for <span class="text-[#FF6B5B]">Books, Stationery &amp; Festive Gifts</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-emerald-100/85 max-w-2xl leading-relaxed">
+          From school notebooks, textbooks, and solved papers to school bags, art supplies, printed mugs, and special Christmas gift sets — find everyday essentials and thoughtful presents right here in Izatnagar, Bareilly.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#products" class="inline-flex items-center gap-2 bg-[#FF6B5B] hover:bg-[#E05340] text-white font-bold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-[#FF6B5B]/25">
+            <span>Browse Products</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#christmas-deals" class="inline-flex items-center gap-2 bg-[#0F3D2E] hover:bg-[#16523F] text-amber-300 border border-amber-400/40 font-semibold px-5 py-3.5 rounded-xl transition-colors">
+            <i data-lucide="gift" class="w-4 h-4 text-[#FF6B5B]"></i>
+            <span>Christmas Discounts</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 bg-transparent hover:bg-[#0F3D2E] text-emerald-100 border border-[#266E56] font-semibold px-5 py-3.5 rounded-xl transition-colors">
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#FF6B5B]"></i>
+            <span>Visit Store</span>
+          </a>
+        </div>
+
+        <!-- Quick Store Highlights (Mobile & Desktop Friendly) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
+          <div class="bg-[#0F3D2E]/90 border border-[#236B53] rounded-2xl p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-[#FF8577] uppercase tracking-wide">Study Essentials</div>
+            <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Copies, Books &amp; Solved Papers</div>
+          </div>
+          <div class="bg-[#0F3D2E]/90 border border-[#236B53] rounded-2xl p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-amber-300 uppercase tracking-wide">Gift Corner</div>
+            <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Mugs, Frames, Toys &amp; Sets</div>
+          </div>
+          <div class="bg-[#0F3D2E]/90 border border-[#FF6B5B]/50 rounded-2xl p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-[#FF8E81] uppercase tracking-wide">Weekly &amp; Daily Hours</div>
+            <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Closed Sunday • 2–4 PM Break</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Hero Showcase Card (Compact Small Frame with Actual Shop Photos) -->
+      <div class="lg:col-span-5">
+        <div class="relative max-w-xs sm:max-w-sm mx-auto animate-float">
+          <!-- Main Compact Store Shelf Frame -->
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#236B53] bg-[#0F3D2E]">
+            <!-- Festive Corner Ribbon Badge -->
+            <div class="absolute top-3 left-3 z-10 bg-[#FF6B5B] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5">
+              <span>🎄</span>
+              <span>Inside Our Bareilly Store</span>
+            </div>
+
+            <img
+              src="stationery-wall.jpg"
+              onerror="this.src='https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=900&q=80'"
+              alt="Actual stationery wall shelves at Sangam Stationery & Gift Store"
+              class="w-full h-48 sm:h-52 object-cover"
+            />
+
+            <div class="p-4 bg-gradient-to-b from-[#0F3D2E] to-[#0A2C21] flex items-center justify-between gap-3 border-t border-[#1F604A] pr-24 sm:pr-28">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-white">Real Store Shelves</p>
+                <p class="text-[11px] text-emerald-200/80 mt-0.5">Doms, Camlin, Nataraj, Reynolds &amp; Gifts</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Small Polaroid Inset Frame of Gift & Mug Showcase -->
+          <a
+            href="#gallery"
+            title="View real shop photos in gallery"
+            class="group absolute -bottom-4 -right-2 sm:-right-4 w-24 sm:w-28 rounded-2xl overflow-hidden bg-[#072219] p-1.5 border-2 border-[#FF6B5B] shadow-2xl hover:scale-105 transition-transform"
+          >
+            <img
+              src="frames-mugs.jpg"
+              onerror="this.src='https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80'"
+              alt="Gift mugs and wall frames showcase"
+              class="w-full h-20 sm:h-24 object-cover rounded-xl"
+            />
+            <div class="text-[10px] font-extrabold text-center text-[#FF8E81] group-hover:text-white pt-1 pb-0.5">
+              Gift Corner →
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Christmas Special Discount Section -->
+  <section id="christmas-deals" class="py-12 sm:py-16 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal-on-scroll">
+      <div class="rounded-3xl bg-gradient-to-br from-[#124937] via-[#0F3D2E] to-[#09291E] border-2 border-[#FF6B5B]/60 p-6 sm:p-10 shadow-2xl relative overflow-hidden festive-stripe">
+        <!-- Decorative SVG Christmas Tree Silhouette -->
+        <div class="hidden md:block absolute -bottom-4 right-6 opacity-15 pointer-events-none" aria-hidden="true">
+          <svg width="180" height="200" viewBox="0 0 180 200" fill="#FCD34D">
+            <polygon points="90,10 45,70 70,70 30,125 60,125 20,175 160,175 120,125 150,125 110,70 135,70" />
+            <rect x="78" y="175" width="24" height="25" />
+          </svg>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-emerald-500/20 relative z-10">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-[#FF6B5B] text-white px-3 py-1 rounded-full">
+              <span>🎁 Limited Time Holiday Offer</span>
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Merry Christmas <span class="text-[#FF8577]">Festive Discounts!</span>
+            </h2>
+            <p class="text-sm sm:text-base text-emerald-100/85 max-w-2xl">
+              Celebrate the season of gifting in Bareilly! Show this offer at our counter near Pani Tank, Basant Vihar Colony to enjoy instant festive savings.
+            </p>
+          </div>
+
+          <!-- Interactive Promo Code Box -->
+          <div class="bg-[#072219]/90 border border-dashed border-amber-300/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 shrink-0">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">In-Store &amp; WhatsApp Code</div>
+              <div class="text-xl font-extrabold tracking-widest text-white mt-0.5" id="promo-code-text">SANGAMXMAS</div>
+              <div class="text-xs text-emerald-200/75 mt-0.5">Valid on Gifts, Mugs, Toys &amp; Art Sets</div>
+            </div>
+            <button id="copy-promo-btn" type="button" class="inline-flex items-center gap-2 bg-[#FF6B5B] hover:bg-[#E05340] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors shadow-md">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Festive Deal Cards -->
+        <div class="grid md:grid-cols-3 gap-5 pt-8 relative z-10">
+          <div class="bg-[#072219]/80 border border-[#236B53] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#FF6B5B] transition-colors">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase bg-[#FF6B5B]/20 text-[#FF8E81] px-2.5 py-1 rounded-full">Flat 20% OFF</span>
+                <span class="text-xl">☕</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mt-3">Printed Mugs &amp; Gift Hampers</h3>
+              <p class="text-xs sm:text-sm text-emerald-100/75 mt-1.5 leading-relaxed">
+                Christmas &amp; New Year coffee mugs, cup-and-saucer sets, and decorative wall frames with complimentary gift wrapping.
+              </p>
+            </div>
+            <button type="button" data-deal="Christmas Offer: 20% OFF on Printed Mugs & Gift Hampers" class="claim-deal-btn w-full py-2.5 px-4 rounded-xl bg-[#0F3D2E] hover:bg-[#FF6B5B] text-white text-xs font-bold border border-[#266E56] hover:border-[#FF6B5B] transition-colors">
+              Claim This Offer →
+            </button>
+          </div>
+
+          <div class="bg-[#072219]/80 border border-[#236B53] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#FF6B5B] transition-colors">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase bg-amber-400/20 text-amber-300 px-2.5 py-1 rounded-full">15% OFF</span>
+                <span class="text-xl">🧸</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mt-3">Kids' Soft Toys &amp; Secret Santa</h3>
+              <p class="text-xs sm:text-sm text-emerald-100/75 mt-1.5 leading-relaxed">
+                Plush toys, smiley cushions, badminton sets, and fun multicolor cartoon pens — ideal for school Secret Santa exchanges!
+              </p>
+            </div>
+            <button type="button" data-deal="Christmas Offer: 15% OFF on Kids Toys & Secret Santa Gifts" class="claim-deal-btn w-full py-2.5 px-4 rounded-xl bg-[#0F3D2E] hover:bg-[#FF6B5B] text-white text-xs font-bold border border-[#266E56] hover:border-[#FF6B5B] transition-colors">
+              Claim This Offer →
+            </button>
+          </div>
+
+          <div class="bg-[#072219]/80 border border-[#236B53] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#FF6B5B] transition-colors">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase bg-emerald-400/20 text-emerald-300 px-2.5 py-1 rounded-full">Combo Deal</span>
+                <span class="text-xl">🎨</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mt-3">Art &amp; Craft Winter Kits</h3>
+              <p class="text-xs sm:text-sm text-emerald-100/75 mt-1.5 leading-relaxed">
+                Save 10% + get a free glitter pen on Doms, Camlin &amp; Faber-Castell color kits, drawing books, and craft combos.
+              </p>
+            </div>
+            <button type="button" data-deal="Christmas Offer: Art & Craft Winter Combo Kit" class="claim-deal-btn w-full py-2.5 px-4 rounded-xl bg-[#0F3D2E] hover:bg-[#FF6B5B] text-white text-xs font-bold border border-[#266E56] hover:border-[#FF6B5B] transition-colors">
+              Claim This Offer →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-14 sm:py-16 bg-[#092B20] border-y border-[#1A5843]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 lg:gap-12 items-center reveal-on-scroll">
+      <div class="md:col-span-5">
+        <div class="rounded-2xl overflow-hidden shadow-xl border-2 border-[#FF6B5B]/45 bg-[#0F3D2E] max-w-[260px] mx-auto">
+          <div class="relative">
+            <img
+              src="frames-mugs.jpg"
+              onerror="this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80'"
+              alt="Mug showcase, tea sets, notebooks and wall frames at Sangam Stationery & Gift Store"
+              class="w-full h-60 object-cover"
+            />
+            <span class="absolute top-2.5 right-2.5 bg-[#072219]/90 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+              Real Shop View
+            </span>
+          </div>
+          <div class="p-3.5 bg-[#072219] border-t border-[#1E5C47] text-center">
+            <div class="text-xs sm:text-sm font-bold text-white">Sangam Stationery &amp; Gift Store</div>
+            <div class="text-[11px] text-[#FF8577] mt-0.5">Near Pani Tank, Basant Vihar Colony, Izatnagar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 space-y-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B5B]">About Us</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            Serving Bareilly Students, Families &amp; Gift Shoppers
+          </h2>
+        </div>
+
+        <p class="text-emerald-100/85 leading-relaxed">
+          Managed by proprietor <strong class="text-white">Nitin Gupta</strong>, <strong class="text-[#FF8577]">Sangam Stationery &amp; Gift Store</strong> in Basant Vihar Colony, Izatnagar is your trusted neighborhood destination for academic supplies and festive gifting. Whether you are preparing for school exams with solved papers and registers or picking out a Christmas mug, toy, or devotional wall frame, we keep quality products ready at honest prices.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="flex items-start gap-3 bg-[#0F3D2E]/70 p-3.5 rounded-2xl border border-[#1E5C47]">
+            <div class="p-2.5 rounded-xl bg-[#FF6B5B]/20 text-[#FF6B5B] shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Complete Academic Range</h3>
+              <p class="text-xs text-emerald-100/75 mt-0.5">All types of notebooks, textbooks, solved papers, and school bags.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-[#0F3D2E]/70 p-3.5 rounded-2xl border border-[#1E5C47]">
+            <div class="p-2.5 rounded-xl bg-amber-400/20 text-amber-300 shrink-0">
+              <i data-lucide="palette" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Trusted Stationery Brands</h3>
+              <p class="text-xs text-emerald-100/75 mt-0.5">Camlin, Doms, Nataraj, Faber-Castell, Reynolds, Linc, and Fevicol.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-[#0F3D2E]/70 p-3.5 rounded-2xl border border-[#1E5C47]">
+            <div class="p-2.5 rounded-xl bg-[#FF6B5B]/20 text-[#FF6B5B] shrink-0">
+              <i data-lucide="gift" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Curated Gift Collection</h3>
+              <p class="text-xs text-emerald-100/75 mt-0.5">Printed mugs, tea sets, lunch boxes, soft toys, and framed wall art.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-[#0F3D2E]/70 p-3.5 rounded-2xl border border-[#1E5C47]">
+            <div class="p-2.5 rounded-xl bg-emerald-400/20 text-emerald-300 shrink-0">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Store Timings</h3>
+              <p class="text-xs text-emerald-100/75 mt-0.5">Mon–Sat open morning &amp; evening (closed 2:00 PM – 4:00 PM daily; <strong class="text-[#FF8E81]">Closed on Sunday</strong>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products & Services Section -->
+  <section id="products" class="py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8 reveal-on-scroll">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B5B]">Our Collection</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Products &amp; Categories</h2>
+          <p class="text-sm text-emerald-100/75 mt-1">Filter by category or search for an item to check availability &amp; Christmas pricing.</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-emerald-300/70 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="product-search" type="text" placeholder="Search mugs, pens, copies..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-[#0F3D2E] text-white placeholder-emerald-200/50 border border-[#236B53] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6B5B]" />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <button type="button" data-category="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FF6B5B] text-white shadow-md shadow-[#FF6B5B]/20 transition-colors">All Items</button>
+        <button type="button" data-category="books" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#0F3D2E] text-emerald-100 border border-[#236B53] hover:border-[#FF6B5B] transition-colors">Notebooks &amp; Books</button>
+        <button type="button" data-category="stationery" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#0F3D2E] text-emerald-100 border border-[#236B53] hover:border-[#FF6B5B] transition-colors">Stationery &amp; Art</button>
+        <button type="button" data-category="gifts" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#0F3D2E] text-emerald-100 border border-[#236B53] hover:border-[#FF6B5B] transition-colors">Gifts &amp; Mugs</button>
+        <button type="button" data-category="toys" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#0F3D2E] text-emerald-100 border border-[#236B53] hover:border-[#FF6B5B] transition-colors">Toys &amp; Sports</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="no-products-msg" class="hidden text-center py-10 bg-[#0F3D2E] rounded-2xl border border-[#236B53] text-emerald-100/80 text-sm">
+        No matching items found. Try clearing your search or send us a direct inquiry below.
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-14 sm:py-16 bg-[#092B20] border-y border-[#1A5843]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8 reveal-on-scroll">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B5B]">Festive Showcase</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Store &amp; Gift Gallery</h2>
+        <p class="text-sm text-emerald-100/75 mt-1">Click any photo to view it full-size.</p>
+      </div>
+
+      <!-- Dedicated Small-Frame Strip for Actual Uploaded Shop Photos -->
+      <div class="bg-[#072219]/80 border border-[#FF6B5B]/45 rounded-3xl p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#FF6B5B] animate-pulse"></span>
+            <h3 class="text-sm sm:text-base font-extrabold text-white">Real Store Snapshots — Izatnagar, Bareilly</h3>
+          </div>
+          <span class="text-[11px] font-bold text-amber-300 bg-[#0F3D2E] border border-amber-400/30 px-3 py-1 rounded-full">
+            Actual Store Photos
+          </span>
+        </div>
+        <div id="real-store-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto"></div>
+      </div>
+
+      <!-- Curated Festive & Product Showcase Grid -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-200/70 mb-4 text-center sm:text-left">
+          More Gift &amp; Stationery Highlights
+        </h3>
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 reveal-on-scroll">
+      <!-- Store Info -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF6B5B]">Visit or Call</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Contact Sangam Stationery</h2>
+          <p class="text-sm text-emerald-100/80 mt-2">
+            Have a question about book availability, bulk school supplies, or Christmas gift hampers? Call, message on WhatsApp, or visit us in Bareilly.
+          </p>
+        </div>
+
+        <div class="bg-[#0F3D2E] rounded-3xl border border-[#236B53] p-6 shadow-xl space-y-5">
+          <div class="flex items-start gap-3.5">
+            <div class="p-2.5 rounded-xl bg-[#FF6B5B]/20 text-[#FF6B5B] shrink-0">
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-emerald-200/70 uppercase">Proprietor</div>
+              <div class="text-base font-bold text-white">Nitin Gupta</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="p-2.5 rounded-xl bg-emerald-400/20 text-emerald-300 shrink-0">
+              <i data-lucide="phone-call" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-emerald-200/70 uppercase">Phone &amp; WhatsApp</div>
+              <a href="tel:+918410233432" class="text-base font-bold text-white hover:text-[#FF6B5B] transition-colors">+91 8410233432</a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="p-2.5 rounded-xl bg-[#FF6B5B]/20 text-[#FF8577] shrink-0">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-emerald-200/70 uppercase">Store Timings</div>
+              <div class="text-sm font-semibold text-white">Monday – Saturday: Open Morning &amp; Evening</div>
+              <div class="text-xs font-bold text-[#FF8E81] mt-0.5">Closed Daily: 2:00 PM – 4:00 PM • Closed on Sunday</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="p-2.5 rounded-xl bg-amber-400/20 text-amber-300 shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-emerald-200/70 uppercase">Store Address</div>
+              <div class="text-sm text-white font-medium leading-snug mt-0.5">
+                Near Pani Tank, Basant Vihar Colony, Izatnagar, Bareilly, Uttar Pradesh 243122, India
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Near+Pani+Tank,+Basant+Vihar+Colony,+Izatnagar,+Bareilly,+Uttar+Pradesh+243122"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-bold text-[#FF8577] hover:text-[#FF6B5B] mt-1.5"
+              >
+                <span>Open in Google Maps</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="tel:+918410233432" class="flex-1 inline-flex justify-center items-center gap-2 bg-[#FF6B5B] hover:bg-[#E05340] text-white text-sm font-bold px-4 py-3 rounded-xl transition-colors shadow-md">
+              <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+            </a>
+            <a href="https://wa.me/918410233432" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex justify-center items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-4 py-3 rounded-xl transition-colors shadow-md">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inquiry Form -->
+      <div class="lg:col-span-7">
+        <form id="inquiry-form" class="bg-[#0F3D2E] rounded-3xl border border-[#236B53] p-6 sm:p-8 shadow-xl space-y-5" novalidate>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Quick Product &amp; Gift Inquiry</h3>
+              <p class="text-xs text-emerald-200/75 mt-0.5">Ask about stock, prices, or claim your Christmas discount.</p>
+            </div>
+            <span class="hidden sm:inline-block text-xs font-bold bg-[#072219] text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">
+              Code: SANGAMXMAS
+            </span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inq-name" class="block text-xs font-semibold text-emerald-100 mb-1.5">Your Name *</label>
+              <input id="inq-name" type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-2.5 text-sm bg-[#072219] text-white placeholder-emerald-200/40 border border-[#236B53] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6B5B]" />
+            </div>
+            <div>
+              <label for="inq-phone" class="block text-xs font-semibold text-emerald-100 mb-1.5">Phone Number *</label>
+              <input id="inq-phone" type="tel" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 text-sm bg-[#072219] text-white placeholder-emerald-200/40 border border-[#236B53] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6B5B]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inq-item" class="block text-xs font-semibold text-emerald-100 mb-1.5">Item, Category, or Christmas Offer</label>
+            <input id="inq-item" type="text" placeholder="e.g. Solved papers, Classmate notebooks, Christmas Gift Mug" class="w-full px-3.5 py-2.5 text-sm bg-[#072219] text-white placeholder-emerald-200/40 border border-[#236B53] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6B5B]" />
+          </div>
+
+          <div>
+            <label for="inq-message" class="block text-xs font-semibold text-emerald-100 mb-1.5">Message *</label>
+            <textarea id="inq-message" rows="4" required placeholder="Write your requirement or quantity..." class="w-full px-3.5 py-2.5 text-sm bg-[#072219] text-white placeholder-emerald-200/40 border border-[#236B53] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6B5B]"></textarea>
+          </div>
+
+          <div id="form-error" class="hidden text-xs font-semibold text-[#FF8E81] bg-[#FF6B5B]/15 border border-[#FF6B5B]/40 rounded-xl px-3.5 py-2.5"></div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="inline-flex items-center gap-2 bg-[#FF6B5B] hover:bg-[#E05340] text-white text-sm font-bold px-6 py-3 rounded-xl transition-colors shadow-md shadow-[#FF6B5B]/20">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Submit Inquiry</span>
+            </button>
+            <button type="button" id="whatsapp-send-btn" class="inline-flex items-center gap-2 bg-[#072219] hover:bg-emerald-800 text-emerald-200 border border-[#266E56] text-sm font-bold px-5 py-3 rounded-xl transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+              <span>Send via WhatsApp</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#041711] text-emerald-200/80 py-10 border-t border-[#1A5843]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="text-base font-extrabold text-white flex items-center gap-2">
+            <span>🎄 Sangam Stationery &amp; Gift Store</span>
+          </div>
+          <p class="text-xs text-emerald-200/70 mt-1">
+            Near Pani Tank, Basant Vihar Colony, Izatnagar, Bareilly, Uttar Pradesh 243122, India
+          </p>
+          <p class="text-xs text-[#FF8577] font-semibold mt-0.5">
+            Prop. Nitin Gupta • Ph / WhatsApp: +91 8410233432 • Closed on Sunday &amp; 2–4 PM Daily
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-medium">
+          <a href="#home" class="hover:text-[#FF6B5B] transition-colors">Home</a>
+          <a href="#christmas-deals" class="hover:text-[#FF6B5B] transition-colors">Christmas Sale</a>
+          <a href="#products" class="hover:text-[#FF6B5B] transition-colors">Products</a>
+          <a href="#gallery" class="hover:text-[#FF6B5B] transition-colors">Gallery</a>
+          <a href="#contact" class="hover:text-[#FF6B5B] transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <button id="lightbox-close" type="button" aria-label="Close gallery" class="absolute top-4 right-4 p-2.5 rounded-full bg-white/10 hover:bg-[#FF6B5B] text-white transition-colors">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button id="lightbox-prev" type="button" aria-label="Previous photo" class="absolute left-3 sm:left-6 p-2.5 rounded-full bg-white/10 hover:bg-[#FF6B5B] text-white transition-colors">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-3xl w-full flex flex-col items-center gap-3">
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl border border-[#236B53] object-contain" />
+      <p id="lightbox-caption" class="text-sm text-emerald-100 font-medium text-center"></p>
+    </div>
+    <button id="lightbox-next" type="button" aria-label="Next photo" class="absolute right-3 sm:right-6 p-2.5 rounded-full bg-white/10 hover:bg-[#FF6B5B] text-white transition-colors">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#0F3D2E] border border-[#FF6B5B] text-white text-sm font-medium px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-2.5 max-w-sm">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-[#FF6B5B] shrink-0"></i>
+    <span id="toast-msg">Inquiry received!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
